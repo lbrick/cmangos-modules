@@ -181,6 +181,20 @@ index ddde74c2e..b858c5abe 100644
 +  endforeach()
  endif()
 \ No newline at end of file
+diff --git a/src/game/AI/ScriptDevAI/scripts/kalimdor/dustwallow_marsh.cpp b/src/game/AI/ScriptDevAI/scripts/kalimdor/dustwallow_marsh.cpp
+index eea2fd572..2424f4d28 100644
+--- a/src/game/AI/ScriptDevAI/scripts/kalimdor/dustwallow_marsh.cpp
++++ b/src/game/AI/ScriptDevAI/scripts/kalimdor/dustwallow_marsh.cpp
+@@ -547,7 +547,8 @@ struct npc_private_hendelAI : public ScriptedAI
+     {
+         if (damage > m_creature->GetHealth() || m_creature->GetHealthPercent() < 20.0f)
+         {
+-            if (Player* pPlayer = pDoneBy->GetBeneficiaryPlayer())
++            // A periodic tick whose caster is gone (e.g. a trap) arrives with no dealer
++            if (Player* pPlayer = pDoneBy ? pDoneBy->GetBeneficiaryPlayer() : nullptr)
+             {
+                 if (pPlayer->GetQuestStatus(QUEST_MISSING_DIPLO_PT16) == QUEST_STATUS_INCOMPLETE)
+                     guidPlayer = pPlayer->GetObjectGuid();  // Store the player to give quest credit later
 diff --git a/src/game/AuctionHouse/AuctionHouseHandler.cpp b/src/game/AuctionHouse/AuctionHouseHandler.cpp
 index 6d8182d8d..9abf1ca31 100644
 --- a/src/game/AuctionHouse/AuctionHouseHandler.cpp
