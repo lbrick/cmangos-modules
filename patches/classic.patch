@@ -740,6 +740,20 @@ index 32ce33727..4dfd1faf3 100644
      if (guid.IsAnyTypeCreature())
      {
          Creature* pCreature = GetPlayer()->GetNPCIfCanInteractWith(guid, UNIT_NPC_FLAG_NONE);
+diff --git a/src/game/Entities/Pet.cpp b/src/game/Entities/Pet.cpp
+index 4bfbd29e2..10873d2e0 100644
+--- a/src/game/Entities/Pet.cpp
++++ b/src/game/Entities/Pet.cpp
+@@ -2307,5 +2307,9 @@ void Pet::ForcedDespawn(uint32 timeMSToDespawn, bool onlyAlive)
+             mapInstance->OnCreatureDespawn(this);
+     }
+ 
++    // SetDeathState can finalize a home movement, whose home events unsummon a guardian with a dead owner.
++    if (m_removed)
++        return;
++
+     Unsummon(PET_SAVE_NOT_IN_SLOT, owner);
+ }
 diff --git a/src/game/Entities/Player.cpp b/src/game/Entities/Player.cpp
 index 4d8e9160a..4c2a22f96 100644
 --- a/src/game/Entities/Player.cpp
