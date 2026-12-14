@@ -1271,7 +1271,7 @@ index a05634422..62ed0b6c1 100644
  
  void Player::UpdateFallInformationIfNeed(MovementInfo const& minfo, uint16 opcode)
 diff --git a/src/game/Entities/Player.h b/src/game/Entities/Player.h
-index bb80e5538..a069bd882 100644
+index bb80e5538..c4c3bbe0d 100644
 --- a/src/game/Entities/Player.h
 +++ b/src/game/Entities/Player.h
 @@ -1400,13 +1400,7 @@ class Player : public Unit
@@ -1289,6 +1289,16 @@ index bb80e5538..a069bd882 100644
          void SetMoney(uint32 value)
          {
              SetUInt32Value(PLAYER_FIELD_COINAGE, value);
+@@ -1484,6 +1478,9 @@ class Player : public Unit
+         void SendRemovedSpell(uint32 spellId) const;
+         bool addSpell(uint32 spell_id, bool active, bool learning, bool dependent, bool disabled);
+         void learnSpell(uint32 spell_id, bool dependent);
++        // cmangos-modules: dualspec still passes the talent flag that upstream 247709117 removed. The core
++        // finds a talent spell itself now, so the flag is ignored (lbrick/cmangos-dev#118).
++        void learnSpell(uint32 spell_id, bool dependent, bool /*talent*/) { learnSpell(spell_id, dependent); }
+         void removeSpell(uint32 spell_id, bool disabled = false, bool learn_low_rank = true, bool sendUpdate = true);
+         void resetSpells();
+         void learnDefaultSpells();
 diff --git a/src/game/Entities/QueryHandler.cpp b/src/game/Entities/QueryHandler.cpp
 index 7b75c248a..e2fc47dd3 100644
 --- a/src/game/Entities/QueryHandler.cpp
